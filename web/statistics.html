@@ -1,0 +1,89 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>secret statistics</title>
+
+    <link rel="stylesheet" href="/statistics.css">
+    <script src="/statistics.js" defer></script>
+</head>
+
+<body>
+<div class="container">
+
+    <!-- LOGIN -->
+    <div class="login" id="login">
+        <h2>login</h2>
+        <p class="subtitle">enter THE password</p>
+
+        <form id="loginForm">
+            <input
+                type="password"
+                id="password"
+                placeholder="Admin password"
+                autocomplete="current-password"
+                required
+            >
+
+            <button type="submit" id="loginButton">
+                Login
+            </button>
+        </form>
+
+        <div class="error" id="error"></div>
+    </div>
+
+    <!-- DASHBOARD -->
+    <div class="dashboard" id="dashboard">
+
+        <h2>Visitor Records</h2>
+
+        <div class="controls">
+
+            <input
+                class="search"
+                type="text"
+                id="country"
+                placeholder="Filter by country..."
+            >
+
+            <select id="sort">
+                <option value="newest">Newest first</option>
+                <option value="oldest">Oldest first</option>
+            </select>
+
+            <button id="applyButton">Apply</button>
+
+            <button id="refreshButton">Refresh</button>
+
+        </div>
+        <p class="subtitle" id="recordCount"></p>
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>IP address</th>
+                        <th>city</th>
+                        <th>region</th>
+                        <th>country</th>
+                        <th>time</th>
+                    </tr>
+                </thead>
+
+                <tbody id="visitorTable"></tbody>
+            </table>
+        </div>
+
+        <div class="pagination">
+            <button id="previousPage">Previous</button>
+            <span id="pageInfo">Page 1 / 1</span>
+            <button id="nextPage">Next</button>
+        </div>
+    </div>
+
+</div>
+</body>
+</html>

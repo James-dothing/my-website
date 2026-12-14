@@ -1,0 +1,9 @@
+[server]
+postgre_sql_key = 
+host = "0.0.0.0"
+port = "3000"
+admin_password =
+
+[discord]
+webhook_url = "no"
+; "no" means don't use discord webhook
