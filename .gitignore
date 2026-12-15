@@ -1,3 +1,5 @@
 /target
 /archive
 /config_gitprivate.toml
+/asset/perlin.png
+/asset/perlin.webp

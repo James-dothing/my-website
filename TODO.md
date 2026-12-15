@@ -2,7 +2,13 @@
 - [x] make a statistics page
 - [x] polish statistic page a little bit
 - [x] make discord webhook
-- [ ] fix toml reader taking "a b" as "ab"
+- [x] fix toml reader taking "a b" as "ab"
 - [ ] make rate limit incase some motherfucker try to flood the database
-- [ ] make (port, admin password, discord_webhook, key) all inside config file
-- [ ] add paging system
+- [ ] MAKE INDEX PAGE
+- [ ] OBSERVE OTHERS' AND TAKE NOTE
+- [ ] fix perlin sucks
+- [ ] add favicon
+- [ ] make icon
+- [ ] make intro on index
+- [x] make (port, admin password, discord_webhook, key) all inside config file
+- [x] add paging system

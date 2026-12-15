@@ -1,0 +1,67 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Ubuntu", sans-serif;
+}
+
+body {
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.container {
+    display: flex;
+    width: 100%;
+    height: 100%;
+}
+
+.left {
+    width: 25%;
+    height: 100%;
+    background: #BCD0B7;
+    position: relative;
+}
+
+.profile {
+    width: 65%;
+    aspect-ratio: 1 / 1;
+    border-radius: 50%;
+    object-fit: cover;
+    position: absolute;
+    left: 50%;
+    top: 35%;
+    transform: translate(-50%, -50%);
+}
+
+.bottom {
+    position: absolute;
+    bottom: 0;
+    width: 90%;
+    left: 5%;
+    height: 45%;
+    text-align: center;
+}
+
+.bottom p {
+    padding: 10px;
+}
+
+.right {
+    width: 75%;
+    height: 100%;
+    background: #DBE2DA url("/backgroundindex.webp") center / cover no-repeat;
+}
+
+h1 {
+    font-size: 48px;
+}
+
+h2 {
+    font-size: 36px;
+}
+
+p {
+    font-size: 18px;
+}

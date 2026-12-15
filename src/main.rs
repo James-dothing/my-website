@@ -8,6 +8,7 @@ mod database_api;
 mod webhook_api;
 mod json_handler;
 mod toml_reader;
+mod background_noise_generator;
 
 #[tokio::main]
 async fn main() {
@@ -31,7 +32,13 @@ async fn main() {
         Err(e) =>{panic!("Something went wrong! {}", e);}
     }
 
+    background_noise_generator::make();
+
     let index = Bytes::from(tokio::fs::read("web/index.html").await.unwrap());
+    let indexcss = Bytes::from(tokio::fs::read("web/index.css").await.unwrap());
+    let indexjs = Bytes::from(tokio::fs::read("web/index.js").await.unwrap());
+    let profilewebp = Bytes::from(tokio::fs::read("asset/profile.webp").await.unwrap());
+    let backgroundindex = Bytes::from(tokio::fs::read("asset/perlin.webp").await.unwrap());
     let userinfojs = Bytes::from(tokio::fs::read("web/getuserinfo.js").await.unwrap());
     let statistics_page = Bytes::from(tokio::fs::read("web/statistics.html").await.unwrap());
     let statisticsjs = Bytes::from(tokio::fs::read("web/statistics.js").await.unwrap());
@@ -39,6 +46,10 @@ async fn main() {
 
     let app = Router::new()
     .route("/", get({let index_clone = index.clone(); move || async move {([(header::CONTENT_TYPE, "text/html; charset=utf-8")],index_clone.clone())}}))
+    .route("/index.css", get({let indexcss_clone = indexcss.clone(); move || async move {([(header::CONTENT_TYPE, "text/css; charset=utf-8")],indexcss_clone.clone())}}))
+    .route("/index.js", get({let indexjs_clone = indexjs.clone(); move || async move {([(header::CONTENT_TYPE, "application/javascript; charset=utf-8")],indexjs_clone.clone())}}))
+    .route("/profile.webp", get({let profilewebp_clone = profilewebp.clone(); move || async move {([(header::CONTENT_TYPE, "image/webp; charset=utf-8")],profilewebp_clone.clone())}}))
+    .route("/backgroundindex.webp", get({let backgroundindex_clone = backgroundindex.clone(); move || async move {([(header::CONTENT_TYPE, "image/webp; charset=utf-8")],backgroundindex_clone.clone())}}))
     .route("/userinfo", post(userinfo))
     .route("/userinfo.js", get({let userinfojs_clone = userinfojs.clone(); move || async move {([(header::CONTENT_TYPE, "application/javascript; charset=utf-8")], userinfojs_clone.clone())}}))
     .route("/statistics", get({let statistics_clone = statistics_page.clone(); move || async move {([(header::CONTENT_TYPE, "text/html; charset=utf-8")], statistics_clone.clone())}}))
