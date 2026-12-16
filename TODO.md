@@ -3,10 +3,13 @@
 - [x] polish statistic page a little bit
 - [x] make discord webhook
 - [x] fix toml reader taking "a b" as "ab"
-- [ ] make rate limit incase some motherfucker try to flood the database
-- [ ] MAKE INDEX PAGE
+- [ ] make rate limit incase some dude try to flood the database
+- [ ] MAKE INDEX (aboutme) PAGE
+- [ ] continue ffmpeg api lol
 - [ ] OBSERVE OTHERS' AND TAKE NOTE
-- [ ] fix perlin sucks
+- [ ] move index to aboutme maybe?
+- [x] fix perlin sucks
+- [ ] markdown renderer cuz why not lol
 - [ ] add favicon
 - [ ] make icon
 - [ ] make intro on index

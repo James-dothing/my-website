@@ -9,6 +9,7 @@ mod webhook_api;
 mod json_handler;
 mod toml_reader;
 mod background_noise_generator;
+mod markdown_renderer;
 
 #[tokio::main]
 async fn main() {
@@ -18,12 +19,13 @@ async fn main() {
     */
     let config_text = if Path::new("config_gitprivate.toml").exists() {fs::read_to_string("config_gitprivate.toml").expect("Failed to read config_gitprivate.toml")} else {fs::read_to_string("config.toml").expect("Failed to read config.toml")};
     let config_toml = toml_reader::read(config_text).unwrap();
-    let server_section = config_toml.find_section("server").unwrap_or_else(|| {panic!("Cannot find server section at config.toml");});
-    let port = &server_section.find_variable("port").unwrap_or_else(|| {panic!("Cannot find server \"port\" variable at config.toml");}).value;
-    let admin_password = &server_section.find_variable("admin_password").unwrap_or_else(|| {panic!("Cannot find server \"admin_password\" variable at config.toml");}).value;
-    let database_url = &server_section.find_variable("postgre_sql_key").unwrap_or_else(|| {panic!("Cannot find server \"postgre_sql_key\" variable at config.toml");}).value;
-    let discord_section = config_toml.find_section("discord").unwrap_or_else(|| {panic!("Cannot find discord section at config.toml");});
-    let webhook_url = &discord_section.find_variable("webhook_url").unwrap_or_else(|| {panic!("Cannot find server \"webhook_url\" variable at config.toml");}).value;
+
+    let server_section = config_toml.find_section("server").expect("Cannot find server section at config.toml");
+    let port = &server_section.find_variable("port").expect("Cannot find server \"port\" variable at config.toml").value;
+    let admin_password = &server_section.find_variable("admin_password").expect("Cannot find server \"admin_password\" variable at config.toml").value;
+    let database_url = &server_section.find_variable("postgre_sql_key").expect("Cannot find server \"postgre_sql_key\" variable at config.toml").value;
+    let discord_section = config_toml.find_section("discord").expect("Cannot find discord section at config.toml");
+    let webhook_url = &discord_section.find_variable("webhook_url").expect("Cannot find server \"webhook_url\" variable at config.toml").value;
     //println!("help! the keys are chasing me! {}", database_url);
     let pool = PgPoolOptions::new().max_connections(5).connect(database_url.as_str()).await.expect("Failed to connect to PostgreSQL");
     println!("Connected to PostgreSQL!");
